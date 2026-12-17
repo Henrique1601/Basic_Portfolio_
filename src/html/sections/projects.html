@@ -5,12 +5,17 @@
         <div class="line"></div>
     </div>
 
-    <!-- Filtros -->
-    <div class="projects__filters fade-in">
-        <button class="filter-btn active" data-filter="all" data-translate="all">Todos</button>
-        <button class="filter-btn" data-filter="frontend" data-translate="frontend">Frontend</button>
-        <button class="filter-btn" data-filter="fullstack" data-translate="fullstack">Full-Stack</button>
-        <button class="filter-btn" data-filter="api" data-translate="api">API</button>
+    <!-- Filtros e Busca -->
+    <div class="projects__controls fade-in">
+        <div class="projects__filters">
+            <button class="filter-btn active" data-filter="all" data-translate="all">Todos</button>
+            <button class="filter-btn" data-filter="frontend" data-translate="frontend">Frontend</button>
+            <button class="filter-btn" data-filter="fullstack" data-translate="fullstack">Full-Stack</button>
+            <button class="filter-btn" data-filter="api" data-translate="api">API</button>
+        </div>
+        <div class="projects__search">
+            <input type="search" id="projectSearch" class="projects__search-input" placeholder="Buscar por nome ou tecnologia (ex: Next.js, Python, IA)..." data-translate-placeholder="search_projects_placeholder" aria-label="Buscar projetos">
+        </div>
     </div>
 
     <div class="projects__container" id="projectsContainer">
@@ -32,6 +37,7 @@
             </div>
             <div class="links">
                 <a href="https://github.com/Henrique1601/socialcraft" target="_blank" rel="noopener noreferrer">Repositório</a>
+                <a href="https://socialcraft-eight.vercel.app" target="_blank" rel="noopener noreferrer">Demo</a>
             </div>
         </div>
 
@@ -52,6 +58,7 @@
             </div>
             <div class="links">
                 <a href="https://github.com/Henrique1601/AppCraft" target="_blank" rel="noopener noreferrer">Repositório</a>
+                <a href="https://appcraft-nine.vercel.app" target="_blank" rel="noopener noreferrer">Demo</a>
             </div>
         </div>
 
@@ -72,6 +79,7 @@
             </div>
             <div class="links">
                 <a href="https://github.com/Henrique1601/brecho-da-fatima" target="_blank" rel="noopener noreferrer">Repositório</a>
+                <a href="https://brechodafatima.netlify.app" target="_blank" rel="noopener noreferrer">Demo</a>
             </div>
         </div>
 
@@ -112,6 +120,7 @@
             </div>
             <div class="links">
                 <a href="https://github.com/Henrique1601/PromoCraft" target="_blank" rel="noopener noreferrer">Repositório</a>
+                <a href="https://promocraft.netlify.app" target="_blank" rel="noopener noreferrer">Demo</a>
             </div>
         </div>
 
@@ -132,6 +141,7 @@
             </div>
             <div class="links">
                 <a href="https://github.com/Henrique1601/OmniPDF-Studio" target="_blank" rel="noopener noreferrer">Repositório</a>
+                <a href="https://landing-topaz-ten-44.vercel.app" target="_blank" rel="noopener noreferrer">Demo</a>
             </div>
         </div>
 
@@ -795,7 +805,7 @@
         </div>
 
         <div class="project fade-in" data-category="frontend api" data-problem="Viajantes e compradores internacionais precisam de cotações atualizadas em tempo real, mas consultar bancos ou sites de câmbio é demorado e fragmentado." data-solution="Conversor que consulta API de câmbio externa com backend em PHP para calcular valores entre múltiplas moedas de forma precisa e instantânea.">
-            <img src="./src/images/qrcode.webp" alt="Conversor de Moedas" loading="lazy" width="300" height="200">
+            <img src="./src/images/conversor_moedas.webp" alt="Conversor de Moedas" loading="lazy" width="300" height="200">
 
             <div class="project__description">
                 <h3>Conversor de Moedas</h3>
@@ -833,7 +843,7 @@
 
         <!-- Novos projetos da pasta MoreProjects -->
         <div class="project fade-in" data-category="fullstack" data-problem="Criar e gerenciar conteúdo de blog com imagens exige infraestrutura complexa de upload, armazenamento e exibição dinâmica." data-solution="Blog moderno construído com React + Vite, integração com Cloudinary para upload e otimização de imagens, e MongoDB para artigos dinâmicos com categorias e busca.">
-            <img src="./src/images/qrcode.webp" alt="Blog + Vite" loading="lazy" width="300" height="200">
+            <img src="./src/images/blog_vite.webp" alt="Blog + Vite" loading="lazy" width="300" height="200">
 
             <div class="project__description">
                 <h3>Blog + Vite</h3>

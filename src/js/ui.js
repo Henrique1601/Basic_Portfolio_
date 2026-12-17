@@ -128,13 +128,44 @@ export function initFiltersAndPagination() {
   const filterBtns = document.querySelectorAll(".filter-btn");
   const projects = document.querySelectorAll(".project");
   const pagination = document.getElementById("pagination");
+  const searchInput = document.getElementById("projectSearch");
+  const projectsContainer = document.getElementById("projectsContainer");
   const projectsPerPage = 6;
   let currentPage = 1;
+  let activeFilter = "all";
+  let searchQuery = "";
+
+  function updateEmptyState(visibleCount) {
+    if (!projectsContainer) return;
+    let emptyEl = document.getElementById("projectsEmpty");
+    if (visibleCount === 0) {
+      if (!emptyEl) {
+        emptyEl = document.createElement("p");
+        emptyEl.id = "projectsEmpty";
+        emptyEl.className = "projects__empty";
+        projectsContainer.appendChild(emptyEl);
+      }
+      emptyEl.textContent = getCurrentLang() === "pt"
+        ? "Nenhum projeto encontrado para essa busca ou categoria."
+        : "No projects found for this search or category.";
+      emptyEl.style.display = "block";
+    } else if (emptyEl) {
+      emptyEl.style.display = "none";
+    }
+  }
 
   function changePage(page) {
     const visibleProjects = Array.from(projects).filter(p => !p.classList.contains("hidden"));
     const totalPages = Math.ceil(visibleProjects.length / projectsPerPage);
     
+    updateEmptyState(visibleProjects.length);
+
+    if (visibleProjects.length === 0) {
+      projects.forEach(p => { p.style.display = "none"; });
+      updatePagination();
+      return;
+    }
+
     if (page < 1 || page > totalPages) return;
     
     currentPage = page;
@@ -196,22 +227,23 @@ export function initFiltersAndPagination() {
     }
   });
 
-  function filterProjects(filter) {
+  function applyProjectFilters() {
     currentPage = 1;
-    
+    const query = searchQuery.trim().toLowerCase();
+
     projects.forEach(project => {
-      if (filter === "all") {
+      const categories = project.getAttribute("data-category") || "";
+      const matchesCategory = activeFilter === "all" || categories.includes(activeFilter);
+      const matchesSearch = !query || project.textContent.toLowerCase().includes(query);
+
+      if (matchesCategory && matchesSearch) {
         project.classList.remove("hidden");
       } else {
-        const categories = project.getAttribute("data-category");
-        if (categories && categories.includes(filter)) {
-          project.classList.remove("hidden");
-        } else {
-          project.classList.add("hidden");
-        }
+        project.classList.add("hidden");
+        project.style.display = "none";
       }
     });
-    
+
     changePage(1);
   }
 
@@ -219,15 +251,23 @@ export function initFiltersAndPagination() {
     btn.addEventListener("click", () => {
       filterBtns.forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
-      filterProjects(btn.getAttribute("data-filter"));
+      activeFilter = btn.getAttribute("data-filter") || "all";
+      applyProjectFilters();
     });
+  });
+
+  searchInput?.addEventListener("input", (e) => {
+    searchQuery = e.target.value || "";
+    applyProjectFilters();
   });
 
   window.addEventListener("languagechange", () => {
     updatePagination();
+    const visibleProjects = Array.from(projects).filter(p => !p.classList.contains("hidden"));
+    updateEmptyState(visibleProjects.length);
   });
 
-  filterProjects("all");
+  applyProjectFilters();
 }
 
 export function initNewsletter() {

@@ -24,7 +24,7 @@
   - **Supabase**: Contadores de visitas e downloads de CV.
   - **EmailJS**: Formulário de contato com validação e feedback com confetti.
   - **GitHub API**: Contribuições ao vivo via endpoint público com fallback local em `src/data/github-contributions.json`.
-  - **PWA**: `manifest.json` + `src/js/sw.js` (atualmente versão de cache `portfolio-henrique-v9`).
+  - **PWA**: `manifest.json` + `src/js/sw.js` (atualmente versão de cache `portfolio-henrique-v11`, ícones `icon.svg`, `icon-192.png`, `icon-512.png`).
 
 ---
 
