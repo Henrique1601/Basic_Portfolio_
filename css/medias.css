@@ -11,6 +11,7 @@
 
 	.menu {
 		margin: 0;
+		padding-right: 9.5rem;
 	}
 
 	.menu .menu__fakeTrigger,
@@ -34,7 +35,7 @@
 	}
 
 	.menu ul li {
-		padding: 1rem 1.5rem;
+		padding: 1rem 1.15rem;
 		border: none;
 		background: transparent;
 	}

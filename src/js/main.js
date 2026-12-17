@@ -24,6 +24,9 @@ import { initAllFeatures, showToast } from "./features.js";
 import { initTeaserModal } from "./teaser-modal.js";
 
 async function initApp() {
+  if (window.__portfolioAppInitialized) return;
+  window.__portfolioAppInitialized = true;
+
   await initHTMLLoader();
   
   initPreloader();

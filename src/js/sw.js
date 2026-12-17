@@ -1,4 +1,4 @@
-const CACHE_NAME = 'portfolio-henrique-v11';
+const CACHE_NAME = 'portfolio-henrique-v12';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();

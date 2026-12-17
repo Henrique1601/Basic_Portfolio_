@@ -3,7 +3,8 @@
  * TEASER MODAL & PROGRAMMATIC PLAYER
  * ========================================
  */
-import { getCurrentLang, showToast } from "./main.js";
+import { getCurrentLang } from "./translate.js?v=3";
+import { showToast } from "./features.js";
 
 const LINKEDIN_POST_TEXT = `🚀 De 0 a 45+ projetos entregues: como estruturei meu ecossistema de engenharia full-stack e IA.
 
